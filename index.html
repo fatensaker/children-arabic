@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>صندوق الحروف</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8f4ff;--ink:#1b2a4a;--card:#ffffff;--c1:#ff6b6b;--c2:#1fa79a;--c3:#f5a300;--c4:#6c5ce7;--soft:#d3e6fa;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a2e;--ink:#f1f5ff;--card:#1c2945;--soft:#2a3a5e}}
+:root[data-theme="dark"]{--bg:#101a2e;--ink:#f1f5ff;--card:#1c2945;--soft:#2a3a5e}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Baloo Bhaijaan 2","Segoe UI",Tahoma,sans-serif;font-weight:500;min-height:100%}
+main{max-width:640px;margin:0 auto;padding:16px 14px 32px}
+h1{margin:0 0 12px;font-size:1.7rem;font-weight:800;text-align:center}
+.tabs{display:flex;gap:8px;background:var(--soft);padding:6px;border-radius:20px;margin-bottom:16px}
+.tabs button{flex:1;border:0;border-radius:14px;padding:10px;font:inherit;font-size:1.1rem;font-weight:800;color:var(--ink);background:transparent;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--card);box-shadow:0 2px 0 rgba(0,0,0,.12)}
+button:focus-visible{outline:3px solid var(--c4);outline-offset:2px}
+.big{background:var(--card);border-radius:28px;padding:18px;text-align:center;margin-bottom:16px;border:4px solid var(--col,var(--c1))}
+.big .L{font-size:7.5rem;line-height:1.1;font-weight:800;color:var(--col,var(--c1))}
+.big .E{font-size:5rem;line-height:1.2}
+.big .W{font-size:2rem;font-weight:800}
+.say{margin-top:8px;border:0;border-radius:999px;padding:10px 26px;font:inherit;font-size:1.2rem;font-weight:800;background:var(--col,var(--c1));color:#fff;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(min-width:520px){.grid{grid-template-columns:repeat(7,1fr)}}
+.t{aspect-ratio:1;border:0;border-radius:18px;font:inherit;font-size:2.2rem;font-weight:800;color:#fff;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.t:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.t[aria-current="true"]{outline:4px solid var(--ink);outline-offset:2px}
+.stars{text-align:center;font-size:1.5rem;min-height:2.2rem;margin-bottom:8px}
+.ask{font-size:1.2rem;text-align:center;margin:0 0 4px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.o{border:0;border-radius:22px;background:var(--card);font-size:3.6rem;padding:14px 0;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.o.bad{animation:sh .35s}
+.o.ok{background:#b7f0c4}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@media(prefers-reduced-motion:reduce){.o.bad{animation:none;background:#ffd0d0}}
+.hide{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>صندوق الحروف</h1>
+<p id="warn" class="hide" role="status" style="text-align:center;background:var(--soft);border-radius:14px;padding:8px;margin:0 0 12px"></p>
+<div class="tabs" role="group" aria-label="اختاري">
+<button id="tl" aria-pressed="true">تعلّم</button>
+<button id="tg" aria-pressed="false">العب</button>
+</div>
+
+<section id="learn">
+<div class="big" id="card">
+<div class="L" id="cL"></div><div class="E" id="cE"></div><div class="W" id="cW"></div>
+<button class="say" id="cS">🔊 اسمع</button>
+</div>
+<div class="grid" id="grid"></div>
+</section>
+
+<section id="game" class="hide">
+<div class="stars" id="stars" aria-live="polite"></div>
+<div class="big" id="gB"><div class="L" id="gL"></div><button class="say" id="gS">🔊 اسمع الحرف</button></div>
+<p class="ask">أنهي صورة بتبدأ بالحرف ده؟</p>
+<div class="opts" id="opts"></div>
+</section>
+</main>
+<script>
+var D=[["أ","ألف","أرنب","🐰"],["ب","باء","بطة","🦆"],["ت","تاء","تفاحة","🍎"],["ث","ثاء","ثعلب","🦊"],["ج","جيم","جمل","🐪"],["ح","حاء","حصان","🐴"],["خ","خاء","خروف","🐑"],["د","دال","دجاجة","🐔"],["ذ","ذال","ذرة","🌽"],["ر","راء","روبوت","🤖"],["ز","زاي","زرافة","🦒"],["س","سين","سمكة","🐟"],["ش","شين","شمس","☀️"],["ص","صاد","صاروخ","🚀"],["ض","ضاد","ضفدع","🐸"],["ط","طاء","طائرة","✈️"],["ظ","ظاء","ظرف","✉️"],["ع","عين","عنب","🍇"],["غ","غين","غيمة","☁️"],["ف","فاء","فيل","🐘"],["ق","قاف","قمر","🌙"],["ك","كاف","كرة","⚽"],["ل","لام","ليمون","🍋"],["م","ميم","موزة","🍌"],["ن","نون","نحلة","🐝"],["ه","هاء","هدية","🎁"],["و","واو","وردة","🌹"],["ي","ياء","يد","✋"]];
+var P=["أَلِف","بَاء","تَاء","ثَاء","جِيم","حَاء","خَاء","دَال","ذَال","رَاء","زَاي","سِين","شِين","صَاد","ضَاد","طَاء","ظَاء","عَيْن","غَيْن","فَاء","قَاف","كَاف","لَام","مِيم","نُون","هَاء","وَاو","يَاء"];
+var W=["أَرْنَب","بَطَّة","تُفَّاحَة","ثَعْلَب","جَمَل","حِصَان","خَرُوف","دَجَاجَة","ذُرَة","رُوبُوت","زَرَافَة","سَمَكَة","شَمْس","صَارُوخ","ضِفْدَع","طَائِرَة","ظَرْف","عِنَب","غَيْمَة","فِيل","قَمَر","كُرَة","لَيْمُون","مَوْزَة","نَحْلَة","هَدِيَّة","وَرْدَة","يَد"];
+var C=["#ff6b6b","#1fa79a","#d98c00","#6c5ce7"];
+function col(i){return C[i%4]}
+var V=null,B=null;
+function pick(){try{var a=speechSynthesis.getVoices().filter(function(v){return /^ar/i.test(v.lang)});V=a.filter(function(v){return /EG/i.test(v.lang)})[0]||a[0]||null}catch(e){}}
+try{speechSynthesis.onvoiceschanged=pick;pick()}catch(e){}
+function warn(){var w=document.getElementById("warn");w.textContent="مفيش صوت عربي على الجهاز ده. جرّبي متصفح تاني، أو نزّلي صوت عربي من إعدادات الجهاز، وتأكدي إن الصوت مش على الصامت.";w.classList.remove("hide")}
+function beep(ok){try{var A=window.AudioContext||window.webkitAudioContext;if(!A)return;B=B||new A();var o=B.createOscillator(),g=B.createGain();o.connect(g);g.connect(B.destination);o.frequency.value=ok?880:220;g.gain.value=.15;o.start();o.stop(B.currentTime+.18)}catch(e){}}
+function say(t){try{var s=window.speechSynthesis;if(!s){warn();return}pick();if(!V)warn();s.cancel();var u=new SpeechSynthesisUtterance(t);if(V){u.voice=V;u.lang=V.lang}else{u.lang="ar-EG"}u.rate=.8;u.volume=1;s.speak(u)}catch(e){}}
+function $(i){return document.getElementById(i)}
+var cur=0,grid=$("grid");
+D.forEach(function(d,i){var b=document.createElement("button");b.className="t";b.textContent=d[0];b.style.background=col(i);b.setAttribute("aria-label","حرف "+d[1]);b.onclick=function(){show(i,true)};grid.appendChild(b)});
+function show(i,speak){cur=i;var d=D[i],c=$("card");c.style.setProperty("--col",col(i));$("cL").textContent=d[0];$("cE").textContent=d[3];$("cW").textContent=d[2];
+Array.prototype.forEach.call(grid.children,function(b,k){b.setAttribute("aria-current",k===i?"true":"false")});
+if(speak)say(P[i]+"، "+W[i])}
+$("cS").onclick=function(){say(P[cur]+"، "+W[cur])};
+show(0,false);
+var tgt=0,stars=0;
+function round(){tgt=Math.floor(Math.random()*D.length);var pool=[];while(pool.length<2){var r=Math.floor(Math.random()*D.length);if(r!==tgt&&pool.indexOf(r)<0)pool.push(r)}
+pool.push(tgt);pool.sort(function(){return Math.random()-.5});
+$("gB").style.setProperty("--col",col(tgt));$("gL").textContent=D[tgt][0];
+var o=$("opts");o.innerHTML="";
+pool.forEach(function(k){var b=document.createElement("button");b.className="o";b.textContent=D[k][3];b.setAttribute("aria-label",D[k][2]);
+b.onclick=function(){if(k===tgt){b.classList.add("ok");stars++;$("stars").textContent="⭐".repeat(Math.min(stars,10));say(W[tgt]+"، بَرَافُو");setTimeout(round,1400)}else{b.classList.remove("bad");void b.offsetWidth;b.classList.add("bad");say("جَرِّب تَانِي")}};
+o.appendChild(b)});
+setTimeout(function(){say(P[tgt])},300)}
+$("gS").onclick=function(){say(P[tgt])};
+function tab(g){$("learn").classList.toggle("hide",g);$("game").classList.toggle("hide",!g);$("tl").setAttribute("aria-pressed",!g);$("tg").setAttribute("aria-pressed",g);if(g)round();else try{speechSynthesis.cancel()}catch(e){}}
+$("tl").onclick=function(){tab(false)};$("tg").onclick=function(){tab(true)};
+</script>
+</body>
+</html>
